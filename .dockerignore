@@ -1,0 +1,13 @@
+.git
+.venv
+venv
+__pycache__
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.env
+data
+datasets/assets
+models/artifacts
+models/registry
+tests

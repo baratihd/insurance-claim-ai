@@ -1,0 +1,23 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --all-groups --frozen
+      - run: uv run ruff format --check .
+      - run: uv run ruff check .
+      - run: uv run mypy
+      - run: uv run pytest -m "not integration and not e2e" --cov --cov-report=term-missing
+      - run: uv build
+      - run: docker build -t claims-ai:${{ github.sha }} .
+      - run: docker run --rm claims-ai:${{ github.sha }} python -c "import claims_ai"

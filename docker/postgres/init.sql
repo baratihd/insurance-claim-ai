@@ -1,0 +1,8 @@
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'claims_app') THEN
+    CREATE ROLE claims_app LOGIN PASSWORD 'claims_app' NOSUPERUSER NOCREATEDB NOCREATEROLE;
+  END IF;
+END
+$$;
+GRANT CONNECT ON DATABASE claims_ai TO claims_app;
